@@ -1,0 +1,75 @@
+#pragma once
+
+#include "core/LevelData.h"
+
+#include <QSet>
+
+std::optional<OpenSeam> findSeam(const LevelData &level, const LevelLayout &layout,
+                                 qreal maximumGap = seamGap);
+QRectF resizeCrop(const QRectF &crop, const PaperSize &paper, Qt::Edges edges, QPointF delta);
+
+enum class ResetReason { None, Spikes, Crush, BrokenSeam, ClosingGate };
+
+struct BodyState {
+    QRectF body;
+    Sheet owner;
+    qreal velocityY = 0;
+    qreal motionX = 0;
+    int gravityDir = 1;
+    bool onGround = false;
+};
+
+struct StepEvents {
+    ResetReason reset = ResetReason::None;
+    bool jumped = false;
+    bool landed = false;
+    bool seamRecovered = false;
+    bool transferred = false;
+    bool buttonChanged = false;
+    bool completed = false;
+};
+
+class WorldSimulation {
+public:
+    void start(const LevelData &level, const LevelLayout &layout);
+    StepEvents step(const LevelLayout &layout, MoveInput input = {});
+
+    const BodyState &player() const { return m_bodies.front(); }
+    qsizetype crateCount() const { return m_bodies.size() - 1; }
+    const BodyState &crate(qsizetype index) const { return m_bodies.at(index + 1); }
+    const LevelData &level() const { return m_level; }
+    const LevelLayout &layout() const { return m_layout; }
+    const PaperState &paper(Sheet sheet) const { return m_layout[sheetIndex(sheet)]; }
+    QRectF window(Sheet sheet) const { return paper(sheet).worldRect(); }
+    const std::optional<OpenSeam> &seam() const { return m_seam; }
+    bool pressed(const QString &id) const { return m_pressed.contains(id); }
+    bool completed() const { return m_completed; }
+    int facing() const { return m_facing; }
+    qreal landing() const { return m_landing; }
+    qreal time() const { return m_ticks * stepSeconds; }
+
+private:
+    QRectF bounds(const BodyState &body) const;
+    bool sharesSheet(const BodyState &a, const BodyState &b) const;
+    QList<QRectF> obstacles(const BodyState &body, bool hazards = false) const;
+    bool canOccupy(qsizetype index, const QRectF &candidate) const;
+    bool recoverSeam(qsizetype index);
+    bool carryEdge(qsizetype index, bool horizontal);
+    qreal moveAxis(qsizetype index, qreal distance, bool horizontal, int pushes = 0);
+    void transfer(BodyState &body, StepEvents &events);
+    bool updateButtons(StepEvents &events);
+    ResetReason sweepWindows(const LevelLayout &target, StepEvents &events);
+    bool testHazards() const;
+    StepEvents reset(StepEvents events, ResetReason reason);
+
+    LevelData m_level;
+    LevelLayout m_initial;
+    LevelLayout m_layout;
+    std::optional<OpenSeam> m_seam;
+    QList<BodyState> m_bodies;
+    QSet<QString> m_pressed;
+    bool m_completed = false;
+    int m_facing = 1;
+    qreal m_landing = 0;
+    qint64 m_ticks = 0;
+};

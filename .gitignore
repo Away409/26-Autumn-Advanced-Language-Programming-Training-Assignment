@@ -1,0 +1,11 @@
+# Build & temporary files
+build/
+release/
+.codex-work/
+Makefile*
+.qmake.stash
+*.o
+*.obj
+*.user
+*.user.*
+verify_shots/verify.log

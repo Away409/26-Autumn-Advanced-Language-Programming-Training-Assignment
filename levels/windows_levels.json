@@ -1,0 +1,274 @@
+{
+  "stages": [
+    {
+      "title": "裁切世界 · Crop",
+      "note": "抬窗底上崖 · 裁刺过坑 · 拉右边拨箱",
+      "west": {
+        "initial": [640, 380],
+        "minimum": [260, 170],
+        "maximum": [640, 380],
+        "resize": "LTRB",
+        "seam": ""
+      },
+      "spawn": [48, 352],
+      "pages": {
+        "west": {
+          "platforms": [
+            [136, 224, 124, 156],
+            [446, 124, 194, 16],
+            [446, 0, 18, 124],
+            [460, 360, 180, 20],
+            [518, 224, 122, 18]
+          ],
+          "spikes": [
+            {
+              "rect": [264, 326, 196, 24],
+              "ceiling": false
+            }
+          ],
+          "crates": [
+            [586, 92]
+          ],
+          "flag": [596, 360],
+          "buttons": [
+            {
+              "id": "A",
+              "rect": [506, 116, 44, 8]
+            }
+          ],
+          "gates": [
+            {
+              "buttonId": "A",
+              "rect": [518, 242, 20, 118]
+            }
+          ]
+        }
+      },
+      "number": 1
+    },
+    {
+      "title": "竖井升降机 · Lift",
+      "note": "",
+      "west": {
+        "initial": [600, 400],
+        "minimum": [260, 170],
+        "maximum": [600, 400],
+        "resize": "RB",
+        "seam": ""
+      },
+      "spawn": [56, 340],
+      "pages": {
+        "west": {
+          "platforms": [
+            [160, 368, 440, 32],
+            [160, 248, 440, 20],
+            [160, 164, 440, 20]
+          ],
+          "crates": [
+            [420, 336]
+          ],
+          "flag": [532, 164],
+          "spikes": [],
+          "buttons": [
+            {
+              "id": "A",
+              "rect": [470, 240, 44, 8]
+            }
+          ],
+          "gates": [
+            {
+              "buttonId": "A",
+              "rect": [350, 0, 20, 164]
+            }
+          ]
+        }
+      },
+      "number": 2
+    },
+    {
+      "title": "折纸大楼 · Fold",
+      "note": "",
+      "west": {
+        "initial": [300, 300],
+        "minimum": [300, 300],
+        "maximum": [300, 300],
+        "resize": "",
+        "seam": "R"
+      },
+      "east": {
+        "initial": [300, 300],
+        "minimum": [300, 300],
+        "maximum": [300, 300],
+        "resize": "",
+        "seam": "L"
+      },
+      "spawn": [46, 232],
+      "pages": {
+        "west": {
+          "platforms": [
+            [0, 260, 300, 40],
+            [0, 140, 300, 18]
+          ],
+          "spikes": [],
+          "crates": [],
+          "buttons": [
+            {
+              "id": "A",
+              "rect": [112, 252, 44, 8]
+            }
+          ],
+          "gates": []
+        },
+        "east": {
+          "platforms": [
+            [0, 140, 300, 18],
+            [0, 260, 300, 40]
+          ],
+          "crates": [
+            [144, 108]
+          ],
+          "flag": [244, 260],
+          "spikes": [],
+          "buttons": [],
+          "gates": [
+            {
+              "buttonId": "A",
+              "rect": [148, 158, 20, 102]
+            }
+          ]
+        }
+      },
+      "number": 3
+    },
+    {
+      "title": "悬顶之重 · Suspend",
+      "note": "",
+      "west": {
+        "initial": [660, 360],
+        "minimum": [280, 180],
+        "maximum": [660, 360],
+        "resize": "B",
+        "seam": ""
+      },
+      "lens": {
+        "initial": [210, 308],
+        "minimum": [84, 304],
+        "maximum": [340, 360],
+        "resize": "LTRB",
+        "seam": ""
+      },
+      "spawn": [44, 278],
+      "pages": {
+        "west": {
+          "platforms": [
+            [0, 306, 290, 54],
+            [482, 306, 178, 54]
+          ],
+          "spikes": [
+            {
+              "rect": [114, 0, 76, 24],
+              "ceiling": true
+            },
+            {
+              "rect": [288, 0, 190, 24],
+              "ceiling": true
+            },
+            {
+              "rect": [294, 334, 188, 26],
+              "ceiling": false
+            }
+          ],
+          "crates": [
+            [128, 274]
+          ],
+          "flag": [596, 306],
+          "buttons": [
+            {
+              "id": "A",
+              "rect": [216, 0, 44, 8]
+            }
+          ],
+          "gates": [
+            {
+              "buttonId": "A",
+              "rect": [518, 0, 22, 306]
+            }
+          ]
+        }
+      },
+      "number": 4
+    },
+    {
+      "title": "终幕 · Windows",
+      "note": "",
+      "west": {
+        "initial": [300, 300],
+        "minimum": [220, 170],
+        "maximum": [300, 300],
+        "resize": "B",
+        "seam": "R"
+      },
+      "east": {
+        "initial": [300, 300],
+        "minimum": [300, 300],
+        "maximum": [300, 300],
+        "resize": "",
+        "seam": "L"
+      },
+      "lens": {
+        "initial": [136, 264],
+        "minimum": [84, 120],
+        "maximum": [260, 310],
+        "resize": "LTRB",
+        "seam": ""
+      },
+      "spawn": [32, 232],
+      "pages": {
+        "west": {
+          "platforms": [
+            [0, 260, 114, 40],
+            [236, 260, 64, 40]
+          ],
+          "spikes": [
+            {
+              "rect": [118, 276, 114, 24],
+              "ceiling": false
+            }
+          ],
+          "crates": [
+            [74, 228]
+          ],
+          "buttons": [],
+          "gates": []
+        },
+        "east": {
+          "platforms": [
+            [0, 140, 300, 18],
+            [0, 260, 300, 40]
+          ],
+          "spikes": [
+            {
+              "rect": [208, 0, 84, 24],
+              "ceiling": true
+            }
+          ],
+          "flag": [244, 260],
+          "crates": [],
+          "buttons": [
+            {
+              "id": "A",
+              "rect": [126, 0, 44, 8]
+            }
+          ],
+          "gates": [
+            {
+              "buttonId": "A",
+              "rect": [148, 158, 20, 102]
+            }
+          ]
+        }
+      },
+      "number": 5
+    }
+  ]
+}
